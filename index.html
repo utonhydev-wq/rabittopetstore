@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Rabitto Pet Store – Banho & Tosa, Veterinário e Pet Shop em Guararapes</title>
+    <meta
+      name="description"
+      content="Desde 2019 cuidando do seu Rabittinho com amor em Guararapes, Jaboatão dos Guararapes - PE. Banho & Tosa, Consultório Veterinário, Exames de Imagem, Ecocardiograma e Delivery próprio."
+    />
+    <meta name="theme-color" content="#12100E" />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="icon"
+      type="image/jpeg"
+      href="https://i.postimg.cc/7Yn3cWZV/logo-site.jpg"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://i.postimg.cc/7Yn3cWZV/logo-site.jpg"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Rabitto Pet Store" />
+    <meta
+      property="og:title"
+      content="Rabitto Pet Store – Banho & Tosa, Veterinário e Pet Shop em Guararapes"
+    />
+    <meta
+      property="og:description"
+      content="Desde 2019 cuidando do seu Rabittinho com amor! Banho & Tosa, Consultório Veterinário com Exames de Imagem e Ecocardiograma, Pet Shop, Farmácia Veterinária e Delivery próprio."
+    />
+    <meta
+      property="og:image"
+      content="https://i.postimg.cc/7Yn3cWZV/logo-site.jpg"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Rabitto Pet Store – Banho & Tosa, Veterinário e Pet Shop em Guararapes"
+    />
+    <meta
+      name="twitter:description"
+      content="Desde 2019 cuidando do seu Rabittinho com amor em Guararapes, Jaboatão dos Guararapes - PE."
+    />
+    <meta
+      name="twitter:image"
+      content="https://i.postimg.cc/7Yn3cWZV/logo-site.jpg"
+    />
+
+    <!-- Typography: Bricolage Grotesque (Display) + Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Default to dark mode; switch to light immediately if user previously saved light -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rabitto-theme-v2');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#FAF8F5');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Schema.org PetStore Structured Data (only verified real data) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "PetStore",
+        "name": "Rabitto Pet Store",
+        "slogan": "Desde 2019 cuidando do seu Rabittinho com amor!",
+        "description": "Para quem é apaixonado por animais de estimação. Banho & Tosa, Consultório Veterinário com Exames de Imagem e Ecocardiograma, Pet Shop, Farmácia Veterinária e Delivery próprio em Guararapes, Jaboatão dos Guararapes - PE.",
+        "image": "https://i.postimg.cc/7Yn3cWZV/logo-site.jpg",
+        "logo": "https://i.postimg.cc/7Yn3cWZV/logo-site.jpg",
+        "telephone": "+55-81-99849-6814",
+        "foundingDate": "2019",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Dr. Fábio Maranhão, 73 – Guararapes",
+          "addressLocality": "Jaboatão dos Guararapes",
+          "addressRegion": "PE",
+          "postalCode": "54325-550",
+          "addressCountry": "BR"
+        },
+        "hasMap": "https://maps.app.goo.gl/HsGZFoAP28TVYbocA",
+        "sameAs": [
+          "https://www.instagram.com/rabittopetstore/",
+          "https://maps.app.goo.gl/HsGZFoAP28TVYbocA"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "08:00",
+            "closes": "19:00"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

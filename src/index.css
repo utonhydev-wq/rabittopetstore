@@ -1,0 +1,362 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-rabitto-orange: #EA580C;
+  --color-rabitto-orange-bright: #F26500;
+  --color-rabitto-orange-dark: #F97316;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-family: var(--font-sans);
+    background-color: #FAF8F5;
+    color: #1F1A17;
+  }
+
+  html.dark {
+    background-color: #12100E;
+    color: #F5F1EC;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+    -webkit-tap-highlight-color: transparent;
+    background-color: #FAF8F5;
+    color: #1F1A17;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark body {
+    background-color: #12100E;
+    color: #F5F1EC;
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a, button, input, summary {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid #EA580C;
+    outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #F97316;
+  }
+}
+
+/* Subtle architectural editorial background grid */
+.rabitto-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(31, 26, 23, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 26, 23, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .rabitto-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Organic gentle logo breathing in Hero (compositor-only) */
+@keyframes rabitto-breathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-rabitto-breathe {
+  animation: rabitto-breathe 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Gentle 4s pulse on floating WhatsApp button (compositor-only) */
+@keyframes rabitto-wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  45% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.animate-rabitto-wa-pulse {
+  animation: rabitto-wa-pulse 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Soft live indicator dot pulse */
+@keyframes rabitto-live-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-rabitto-live-pulse {
+  animation: rabitto-live-pulse 2.4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle CTA shimmer sweep (compositor-only transform) */
+@keyframes rabitto-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.rabitto-cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.rabitto-cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.rabitto-cta-shimmer:hover::after {
+  animation: rabitto-shimmer 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scroll reveal animation (compositor-only) */
+.rabitto-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition-property: opacity, transform;
+  transition-duration: 460ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rabitto-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Chat panel entrance from origin-bottom-right (compositor-only) */
+@keyframes rabitto-chat-open {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-rabitto-chat-open {
+  transform-origin: bottom right;
+  animation: rabitto-chat-open 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Mobile drawer entrance (compositor-only) */
+@keyframes rabitto-drawer-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rabitto-drawer-in {
+  animation: rabitto-drawer-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Slim custom scrollbar for chat messages */
+.rabitto-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(94, 84, 77, 0.28) transparent;
+}
+
+.rabitto-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.rabitto-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rabitto-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(94, 84, 77, 0.28);
+  border-radius: 9999px;
+}
+
+.dark .rabitto-scrollbar {
+  scrollbar-color: rgba(245, 241, 236, 0.2) transparent;
+}
+
+.dark .rabitto-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(245, 241, 236, 0.2);
+}
+
+/* Bento hover spotlight (pure CSS custom props) */
+.rabitto-spotlight {
+  position: relative;
+}
+
+.rabitto-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(234, 88, 12, 0.065),
+    transparent 65%
+  );
+}
+
+.dark .rabitto-spotlight::before {
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(249, 115, 22, 0.095),
+    transparent 65%
+  );
+}
+
+.rabitto-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Pure-CSS 60fps Border Beam (compositor-only transform: rotate + mask-composite) */
+@keyframes rabitto-beam-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.rabitto-border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.rabitto-border-beam::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(165%, 780px);
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 272deg,
+    rgba(251, 146, 60, 0.24) 304deg,
+    rgba(242, 101, 0, 0.86) 338deg,
+    rgba(251, 146, 60, 0.92) 350deg,
+    transparent 360deg
+  );
+  animation: rabitto-beam-spin var(--beam-duration, 8s) linear infinite;
+  animation-delay: var(--beam-delay, 0s);
+  will-change: transform;
+}
+
+.dark .rabitto-border-beam::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 266deg,
+    rgba(251, 146, 60, 0.22) 300deg,
+    rgba(242, 101, 0, 0.92) 336deg,
+    rgba(251, 146, 60, 0.95) 350deg,
+    transparent 360deg
+  );
+}
+
+/* Accessible reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rabitto-breathe,
+  .animate-rabitto-wa-pulse,
+  .animate-rabitto-live-pulse,
+  .animate-rabitto-chat-open,
+  .animate-rabitto-drawer-in {
+    animation: none !important;
+  }
+
+  .rabitto-border-beam::before {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .rabitto-cta-shimmer:hover::after {
+    animation: none !important;
+  }
+
+  .rabitto-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
