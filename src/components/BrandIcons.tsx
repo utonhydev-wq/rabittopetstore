@@ -144,10 +144,10 @@ export function LogoEmblem({ size = 'sm', className = '' }: LogoEmblemProps) {
   const [failed, setFailed] = useState(false);
 
   const sizeStyles: Record<NonNullable<LogoEmblemProps['size']>, string> = {
-    xs: 'w-8 h-8 p-0.5',
-    sm: 'w-9 h-9 sm:w-10 sm:h-10 p-1',
-    md: 'w-12 h-12 p-1.5',
-    hero: 'w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 p-4 sm:p-5',
+    xs: 'w-8 h-8',
+    sm: 'w-9 h-9 sm:w-10 sm:h-10',
+    md: 'w-12 h-12',
+    hero: 'w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60',
   };
 
   return (
@@ -158,11 +158,10 @@ export function LogoEmblem({ size = 'sm', className = '' }: LogoEmblemProps) {
         <img
           src={RABITTO.logoUrl}
           alt="Logo oficial da Rabitto Pet Store"
-          referrerPolicy="no-referrer"
           loading={size === 'hero' || size === 'sm' ? 'eager' : 'lazy'}
           decoding="async"
           onError={() => setFailed(true)}
-          className="w-full h-full rounded-full object-contain select-none"
+          className="block w-full h-full object-cover object-center select-none"
         />
       ) : (
         <span

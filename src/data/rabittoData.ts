@@ -3,7 +3,7 @@ export const RABITTO = {
   slogan: 'Desde 2019 cuidando do seu Rabittinho com amor!',
   tagline: 'Para quem é apaixonado por animais de estimação',
   foundingYear: 2019,
-  logoUrl: 'https://i.postimg.cc/7Yn3cWZV/logo-site.jpg',
+  logoUrl: '/assets/aistudio/logo_oficial_circular.png',
   whatsappDisplay: '(81) 99849-6814',
   whatsappBase: 'https://wa.me/5581998496814',
   instagramHandle: '@rabittopetstore',
